@@ -12,7 +12,10 @@ def test_api_exposes_checklist_and_guard() -> None:
 
     guard = client.get("/settings-guard")
     assert guard.status_code == 200
-    assert guard.json()["summary"]["warn"] == 1
+    assert guard.json()["summary"]["warn"] == 2
+    ids = {check["id"] for check in guard.json()["checks"]}
+    assert "observability.metrics" in ids
+    assert "deployment.unresolved_items" in ids
 
 
 def test_api_exposes_observability_and_deployment_decision() -> None:

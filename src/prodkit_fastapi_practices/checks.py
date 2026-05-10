@@ -57,6 +57,57 @@ def check_settings(settings: dict[str, Any]) -> list[dict[str, str]]:
 
 def build_report(settings: dict[str, Any]) -> dict[str, Any]:
     checks = check_settings(settings)
+    return summarize(checks)
+
+
+def build_full_report(
+    settings: dict[str, Any],
+    observability: dict[str, Any],
+    deployment: dict[str, Any],
+) -> dict[str, Any]:
+    checks = [
+        *check_settings(settings),
+        *check_observability(observability),
+        *check_deployment(deployment),
+    ]
+    return summarize(checks)
+
+
+def check_observability(observability: dict[str, Any]) -> list[dict[str, str]]:
+    return [
+        _result(
+            "observability.log_fields",
+            "observability",
+            "pass" if "request_id" in observability["required_log_fields"] else "fail",
+            "required log fields checked",
+            "Include request_id in structured logs.",
+        ),
+        _result(
+            "observability.metrics",
+            "observability",
+            "pass"
+            if "http_requests_total" in observability["required_metrics"]
+            else "fail",
+            "required metrics checked",
+            "Expose request count metrics.",
+        ),
+    ]
+
+
+def check_deployment(deployment: dict[str, Any]) -> list[dict[str, str]]:
+    unresolved = deployment["unresolved_items"]
+    return [
+        _result(
+            "deployment.unresolved_items",
+            "deployment",
+            "warn" if unresolved else "pass",
+            "deployment decisions checked",
+            "Resolve deployment decisions before production rollout.",
+        )
+    ]
+
+
+def summarize(checks: list[dict[str, str]]) -> dict[str, Any]:
     return {
         "summary": {
             "pass": sum(1 for check in checks if check["status"] == "pass"),

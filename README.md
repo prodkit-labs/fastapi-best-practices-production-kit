@@ -34,6 +34,7 @@ curl http://127.0.0.1:8000/deployment-decision
 
 - No production secrets are required.
 - Settings fixtures are synthetic.
+- Checklist reports include settings, observability, and deployment decisions.
 - Deployment decisions are local planning fixtures, not hosting rankings.
 
 ## Production Docs

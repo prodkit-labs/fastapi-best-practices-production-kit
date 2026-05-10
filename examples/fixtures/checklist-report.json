@@ -1,7 +1,7 @@
 {
   "summary": {
-    "pass": 1,
-    "warn": 1,
+    "pass": 3,
+    "warn": 2,
     "fail": 3
   },
   "checks": [
@@ -39,6 +39,27 @@
       "status": "fail",
       "reason": "cors origins checked",
       "next_action": "Use explicit origins in production."
+    },
+    {
+      "id": "observability.log_fields",
+      "category": "observability",
+      "status": "pass",
+      "reason": "required log fields checked",
+      "next_action": "Include request_id in structured logs."
+    },
+    {
+      "id": "observability.metrics",
+      "category": "observability",
+      "status": "pass",
+      "reason": "required metrics checked",
+      "next_action": "Expose request count metrics."
+    },
+    {
+      "id": "deployment.unresolved_items",
+      "category": "deployment",
+      "status": "warn",
+      "reason": "deployment decisions checked",
+      "next_action": "Resolve deployment decisions before production rollout."
     }
   ]
 }

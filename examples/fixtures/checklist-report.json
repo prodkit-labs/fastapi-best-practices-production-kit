@@ -1,0 +1,44 @@
+{
+  "summary": {
+    "pass": 1,
+    "warn": 1,
+    "fail": 3
+  },
+  "checks": [
+    {
+      "id": "settings.environment",
+      "category": "settings",
+      "status": "pass",
+      "reason": "environment is production",
+      "next_action": "Use local, staging, or production."
+    },
+    {
+      "id": "settings.debug",
+      "category": "settings",
+      "status": "fail",
+      "reason": "debug is enabled",
+      "next_action": "Disable debug in production."
+    },
+    {
+      "id": "settings.secret_length",
+      "category": "settings",
+      "status": "fail",
+      "reason": "secret length checked",
+      "next_action": "Use at least 32 characters for production secrets."
+    },
+    {
+      "id": "settings.docs_exposure",
+      "category": "settings",
+      "status": "warn",
+      "reason": "docs endpoint exposure checked",
+      "next_action": "Disable public docs or protect them in production."
+    },
+    {
+      "id": "settings.cors",
+      "category": "settings",
+      "status": "fail",
+      "reason": "cors origins checked",
+      "next_action": "Use explicit origins in production."
+    }
+  ]
+}

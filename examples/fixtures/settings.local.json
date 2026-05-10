@@ -1,0 +1,7 @@
+{
+  "environment": "local",
+  "debug": true,
+  "secret_key": "local-development-secret-key-fixture",
+  "docs_enabled": true,
+  "cors_origins": ["http://localhost:3000"]
+}

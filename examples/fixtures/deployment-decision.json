@@ -1,0 +1,6 @@
+{
+  "local_default": "uvicorn with fixture settings",
+  "required_decisions": ["process manager", "database migration runner", "log sink", "health check path"],
+  "production_options": ["container platform", "VM service", "managed app platform"],
+  "unresolved_items": ["choose production process manager", "choose log retention policy"]
+}

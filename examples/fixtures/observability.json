@@ -1,0 +1,5 @@
+{
+  "required_log_fields": ["request_id", "route", "status_code", "duration_ms"],
+  "required_metrics": ["http_requests_total", "http_request_duration_ms", "app_errors_total"],
+  "trace_context": "propagate request_id across app logs"
+}

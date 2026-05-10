@@ -1,0 +1,7 @@
+{
+  "environment": "production",
+  "debug": true,
+  "secret_key": "short",
+  "docs_enabled": true,
+  "cors_origins": ["*"]
+}
